@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="panel.css">
+</head>
+
+<body>
+  <header id="toolbar">
+    <button id="btn-back" class="toolbar-btn hidden" title="">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+          stroke-linejoin="round" />
+      </svg>
+    </button>
+    <span id="toolbar-title"></span>
+    <div id="toolbar-actions">
+      <button id="btn-refresh" class="toolbar-btn" data-i18n-title="refresh">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M2.5 8a5.5 5.5 0 0 1 9.3-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M13.5 8a5.5 5.5 0 0 1-9.3 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M10.5 4.5L12 4l.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path d="M5.5 11.5L4 12l-.5-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </button>
+      <button id="btn-add" class="toolbar-btn" data-i18n-title="addFeed">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </button>
+      <button id="btn-import" class="toolbar-btn" data-i18n-title="importOPML">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M8 10V2M4 7l4 4 4-4M2 13h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </button>
+      <button id="btn-mark-all-read" class="toolbar-btn hidden" data-i18n-title="markAllRead">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </button>
+      <button id="btn-open-tab" class="toolbar-btn hidden" data-i18n-title="openInTab">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M9 2h5v5M14 2L7 9M6 3H3a1 1 0 00-1 1v9a1 1 0 001 1h9a1 1 0 001-1v-3" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <button id="btn-mark-unread" class="toolbar-btn hidden" data-i18n-title="markUnread">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <circle cx="8" cy="8" r="4" fill="currentColor" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="add-feed-bar" class="hidden">
+    <input type="text" id="add-feed-input" data-i18n-placeholder="feedUrlPlaceholder">
+    <select id="add-feed-category"></select>
+    <button id="add-feed-confirm" class="toolbar-btn" data-i18n="confirm"></button>
+    <button id="add-feed-cancel" class="toolbar-btn" data-i18n="cancel"></button>
+  </div>
+
+  <main>
+    <section id="view-feeds" class="view active">
+      <div id="feed-list"></div>
+    </section>
+
+    <section id="view-articles" class="view">
+      <div id="article-list"></div>
+    </section>
+
+    <section id="view-content" class="view">
+      <div id="article-header">
+        <h1 id="article-title"></h1>
+        <div id="article-meta"></div>
+      </div>
+      <div id="article-body"></div>
+    </section>
+  </main>
+
+  <div id="loading-overlay" class="hidden">
+    <div class="spinner"></div>
+    <span id="loading-text" data-i18n="refreshing"></span>
+  </div>
+
+  <div id="modal-overlay" class="hidden">
+    <div id="modal">
+      <h2 id="modal-title"></h2>
+      <div id="modal-body"></div>
+      <div id="modal-actions">
+        <button id="modal-cancel" data-i18n="cancel"></button>
+        <button id="modal-confirm" data-i18n="confirm"></button>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="file-input" accept=".opml,.xml" class="hidden">
+
+  <script type="module" src="panel.js"></script>
+</body>
+
+</html>

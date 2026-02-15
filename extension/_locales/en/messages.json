@@ -1,0 +1,119 @@
+{
+  "extName": {
+    "message": "RSS Reader"
+  },
+  "extDescription": {
+    "message": "A clean RSS reader in your browser side panel"
+  },
+  "allFeeds": {
+    "message": "All Feeds"
+  },
+  "allArticles": {
+    "message": "All Articles"
+  },
+  "refresh": {
+    "message": "Refresh"
+  },
+  "addFeed": {
+    "message": "Add Feed"
+  },
+  "importOPML": {
+    "message": "Import OPML"
+  },
+  "exportOPML": {
+    "message": "Export OPML"
+  },
+  "markAllRead": {
+    "message": "Mark All as Read"
+  },
+  "markUnread": {
+    "message": "Mark as Unread"
+  },
+  "openInTab": {
+    "message": "Open in New Tab"
+  },
+  "removeFeed": {
+    "message": "Remove Feed"
+  },
+  "feedUrlPlaceholder": {
+    "message": "Enter feed URL..."
+  },
+  "importConfirmTitle": {
+    "message": "Import Feeds"
+  },
+  "importConfirmBody": {
+    "message": "Found $COUNT$ feeds. Import all?",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "noFeeds": {
+    "message": "No feeds yet"
+  },
+  "noFeedsHint": {
+    "message": "Import an OPML file or add a feed URL to get started."
+  },
+  "noArticles": {
+    "message": "No articles yet"
+  },
+  "noArticlesHint": {
+    "message": "Click refresh to fetch articles."
+  },
+  "fetchError": {
+    "message": "Failed to fetch"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "confirm": {
+    "message": "Confirm"
+  },
+  "uncategorized": {
+    "message": "Uncategorized"
+  },
+  "refreshing": {
+    "message": "Refreshing..."
+  },
+  "importSuccess": {
+    "message": "Imported $COUNT$ feeds",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "addFeedSuccess": {
+    "message": "Feed added"
+  },
+  "removeFeedConfirm": {
+    "message": "Remove \"$TITLE$\"?",
+    "placeholders": {
+      "title": { "content": "$1" }
+    }
+  },
+  "feedAdded": {
+    "message": "Feed added successfully"
+  },
+  "feedExists": {
+    "message": "This feed is already subscribed"
+  },
+  "invalidUrl": {
+    "message": "Please enter a valid URL"
+  },
+  "loading": {
+    "message": "Loading..."
+  },
+  "category": {
+    "message": "Category"
+  },
+  "newCategory": {
+    "message": "New Category"
+  },
+  "newCategoryPrompt": {
+    "message": "Enter category name:"
+  },
+  "moveTo": {
+    "message": "Move to..."
+  },
+  "categoryPlaceholder": {
+    "message": "Select category..."
+  }
+}
