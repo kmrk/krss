@@ -11,7 +11,8 @@ import {
   getAllFeeds, saveFeed, removeFeed,
   getFeedArticles, saveArticles,
   markArticleRead, markArticleUnread, markFeedAllRead,
-  getReadStatus, computeUnreadCount
+  getReadStatus, computeUnreadCount,
+  getBookmarks, addBookmark, removeBookmark
 } from '../lib/storage.js';
 
 // --- Constants ---
@@ -62,6 +63,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     markRead: () => handleMarkRead(message.articleId, message.feedId),
     markUnread: () => handleMarkUnread(message.articleId, message.feedId),
     markFeedAllRead: () => handleMarkFeedAllRead(message.feedId),
+
+    // Bookmarks
+    getBookmarks: () => getBookmarks(),
+    addBookmark: () => addBookmark(message.article),
+    removeBookmark: () => removeBookmark(message.articleId),
   };
 
   const handler = handlers[message.type];

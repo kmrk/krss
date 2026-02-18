@@ -115,5 +115,20 @@
   },
   "categoryPlaceholder": {
     "message": "Select category..."
+  },
+  "bookmark": {
+    "message": "Bookmark"
+  },
+  "unbookmark": {
+    "message": "Remove Bookmark"
+  },
+  "bookmarks": {
+    "message": "Bookmarks"
+  },
+  "noBookmarks": {
+    "message": "No bookmarks yet"
+  },
+  "noBookmarksHint": {
+    "message": "Tap the bookmark icon while reading an article to save it."
   }
 }

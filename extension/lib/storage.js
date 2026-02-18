@@ -153,6 +153,33 @@ export async function recomputeAllUnreadCounts() {
   await storageSet({ feeds });
 }
 
+// --- Bookmarks ---
+
+/**
+ * Bookmarks are stored as { [articleId]: { title, link, savedAt } }
+ * under the key "bookmarks".
+ */
+export async function getBookmarks() {
+  const result = await storageGet('bookmarks');
+  return result.bookmarks || {};
+}
+
+export async function addBookmark(article) {
+  const bookmarks = await getBookmarks();
+  bookmarks[article.id] = {
+    title: article.title,
+    link: article.link,
+    savedAt: Date.now()
+  };
+  await storageSet({ bookmarks });
+}
+
+export async function removeBookmark(articleId) {
+  const bookmarks = await getBookmarks();
+  delete bookmarks[articleId];
+  await storageSet({ bookmarks });
+}
+
 // --- Preferences ---
 
 const DEFAULT_PREFERENCES = {

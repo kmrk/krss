@@ -8,80 +8,107 @@
 </head>
 
 <body>
-  <header id="toolbar">
-    <button id="btn-back" class="toolbar-btn hidden" title="">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-        <path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-          stroke-linejoin="round" />
+  <!-- Left tab sidebar -->
+  <nav id="tab-sidebar">
+    <button id="tab-feeds" class="tab-btn active" data-i18n-title="allFeeds">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M6 7h8M6 10h6M6 13h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
       </svg>
     </button>
-    <span id="toolbar-title"></span>
-    <div id="toolbar-actions">
-      <button id="btn-refresh" class="toolbar-btn" data-i18n-title="refresh">
+    <button id="tab-bookmarks" class="tab-btn" data-i18n-title="bookmarks">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M5 3h10a1 1 0 011 1v13l-6-3-6 3V4a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Right content area -->
+  <div id="content-area">
+    <header id="toolbar">
+      <button id="btn-back" class="toolbar-btn hidden" title="">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-          <path d="M2.5 8a5.5 5.5 0 0 1 9.3-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-          <path d="M13.5 8a5.5 5.5 0 0 1-9.3 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-          <path d="M10.5 4.5L12 4l.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-            stroke-linejoin="round" />
-          <path d="M5.5 11.5L4 12l-.5-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-            stroke-linejoin="round" />
-        </svg>
-      </button>
-      <button id="btn-add" class="toolbar-btn" data-i18n-title="addFeed">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-          <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-        </svg>
-      </button>
-      <button id="btn-import" class="toolbar-btn" data-i18n-title="importOPML">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-          <path d="M8 10V2M4 7l4 4 4-4M2 13h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+          <path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
             stroke-linejoin="round" />
         </svg>
       </button>
-      <button id="btn-mark-all-read" class="toolbar-btn hidden" data-i18n-title="markAllRead">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-          <path d="M3 8l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-            stroke-linejoin="round" />
-        </svg>
-      </button>
-      <button id="btn-open-tab" class="toolbar-btn hidden" data-i18n-title="openInTab">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-          <path d="M9 2h5v5M14 2L7 9M6 3H3a1 1 0 00-1 1v9a1 1 0 001 1h9a1 1 0 001-1v-3" stroke="currentColor"
-            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </button>
-      <button id="btn-mark-unread" class="toolbar-btn hidden" data-i18n-title="markUnread">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-          <circle cx="8" cy="8" r="4" fill="currentColor" />
-        </svg>
-      </button>
-    </div>
-  </header>
-
-  <div id="add-feed-bar" class="hidden">
-    <input type="text" id="add-feed-input" data-i18n-placeholder="feedUrlPlaceholder">
-    <select id="add-feed-category"></select>
-    <button id="add-feed-confirm" class="toolbar-btn" data-i18n="confirm"></button>
-    <button id="add-feed-cancel" class="toolbar-btn" data-i18n="cancel"></button>
-  </div>
-
-  <main>
-    <section id="view-feeds" class="view active">
-      <div id="feed-list"></div>
-    </section>
-
-    <section id="view-articles" class="view">
-      <div id="article-list"></div>
-    </section>
-
-    <section id="view-content" class="view">
-      <div id="article-header">
-        <h1 id="article-title"></h1>
-        <div id="article-meta"></div>
+      <span id="toolbar-title"></span>
+      <div id="toolbar-actions">
+        <button id="btn-refresh" class="toolbar-btn" data-i18n-title="refresh">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M2.5 8a5.5 5.5 0 0 1 9.3-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M13.5 8a5.5 5.5 0 0 1-9.3 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M10.5 4.5L12 4l.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M5.5 11.5L4 12l-.5-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button id="btn-add" class="toolbar-btn" data-i18n-title="addFeed">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </button>
+        <button id="btn-import" class="toolbar-btn" data-i18n-title="importOPML">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M8 10V2M4 7l4 4 4-4M2 13h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button id="btn-mark-all-read" class="toolbar-btn hidden" data-i18n-title="markAllRead">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button id="btn-open-tab" class="toolbar-btn hidden" data-i18n-title="openInTab">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M9 2h5v5M14 2L7 9M6 3H3a1 1 0 00-1 1v9a1 1 0 001 1h9a1 1 0 001-1v-3" stroke="currentColor"
+              stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button id="btn-mark-unread" class="toolbar-btn hidden" data-i18n-title="markUnread">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <circle cx="8" cy="8" r="4" fill="currentColor" />
+          </svg>
+        </button>
+        <button id="btn-bookmark" class="toolbar-btn hidden" data-i18n-title="bookmark">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 2h10a1 1 0 011 1v11l-6-3-6 3V3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+          </svg>
+        </button>
       </div>
-      <div id="article-body"></div>
-    </section>
-  </main>
+    </header>
+
+    <div id="add-feed-bar" class="hidden">
+      <input type="text" id="add-feed-input" data-i18n-placeholder="feedUrlPlaceholder">
+      <select id="add-feed-category"></select>
+      <button id="add-feed-confirm" class="toolbar-btn" data-i18n="confirm"></button>
+      <button id="add-feed-cancel" class="toolbar-btn" data-i18n="cancel"></button>
+    </div>
+
+    <main>
+      <section id="view-feeds" class="view active">
+        <div id="feed-list"></div>
+      </section>
+
+      <section id="view-articles" class="view">
+        <div id="article-list"></div>
+      </section>
+
+      <section id="view-content" class="view">
+        <div id="article-header">
+          <h1 id="article-title"></h1>
+          <div id="article-meta"></div>
+        </div>
+        <div id="article-body"></div>
+      </section>
+
+      <section id="view-bookmarks" class="view">
+        <div id="bookmark-list"></div>
+      </section>
+    </main>
+  </div>
 
   <div id="loading-overlay" class="hidden">
     <div class="spinner"></div>

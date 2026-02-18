@@ -13,6 +13,7 @@ import { parseFeed, extractFeedTitle } from '../lib/feed-parser.js';
 // --- State ---
 let feeds = {};
 let readStatus = {};
+let bookmarks = {};
 let currentView = 'feeds';
 let currentFeedId = null;
 let currentArticle = null;
@@ -25,14 +26,15 @@ const $ = id => document.getElementById(id);
 const dom = {
   toolbar: null, toolbarTitle: null,
   btnBack: null, btnRefresh: null, btnAdd: null, btnImport: null,
-  btnMarkAllRead: null, btnOpenTab: null, btnMarkUnread: null,
+  btnMarkAllRead: null, btnOpenTab: null, btnMarkUnread: null, btnBookmark: null,
   addFeedBar: null, addFeedInput: null, addFeedCategory: null, addFeedConfirm: null, addFeedCancel: null,
-  viewFeeds: null, viewArticles: null, viewContent: null,
-  feedList: null, articleList: null,
+  viewFeeds: null, viewArticles: null, viewContent: null, viewBookmarks: null,
+  feedList: null, articleList: null, bookmarkList: null,
   articleTitle: null, articleMeta: null, articleBody: null,
   loadingOverlay: null,
   modalOverlay: null, modalTitle: null, modalBody: null, modalCancel: null, modalConfirm: null,
   fileInput: null,
+  tabFeeds: null, tabBookmarks: null,
 };
 
 // --- Initialization ---
@@ -50,6 +52,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   dom.btnMarkAllRead = $('btn-mark-all-read');
   dom.btnOpenTab = $('btn-open-tab');
   dom.btnMarkUnread = $('btn-mark-unread');
+  dom.btnBookmark = $('btn-bookmark');
+  dom.viewBookmarks = $('view-bookmarks');
+  dom.bookmarkList = $('bookmark-list');
+  dom.tabFeeds = $('tab-feeds');
+  dom.tabBookmarks = $('tab-bookmarks');
   dom.addFeedBar = $('add-feed-bar');
   dom.addFeedInput = $('add-feed-input');
   dom.addFeedCategory = $('add-feed-category');
@@ -101,10 +108,12 @@ async function loadData() {
   try {
     feeds = await sendMessage({ type: 'getFeeds' }) || {};
     readStatus = await sendMessage({ type: 'getReadStatus' }) || {};
+    bookmarks = await sendMessage({ type: 'getBookmarks' }) || {};
   } catch (err) {
     console.error('Failed to load data:', err);
     feeds = {};
     readStatus = {};
+    bookmarks = {};
   }
 }
 
@@ -118,6 +127,10 @@ function setupEventListeners() {
   dom.btnMarkAllRead.addEventListener('click', handleMarkFeedAllRead);
   dom.btnOpenTab.addEventListener('click', handleOpenInTab);
   dom.btnMarkUnread.addEventListener('click', handleMarkUnread);
+  dom.btnBookmark.addEventListener('click', handleBookmark);
+
+  dom.tabFeeds.addEventListener('click', () => switchTab('feeds'));
+  dom.tabBookmarks.addEventListener('click', () => switchTab('bookmarks'));
 
   dom.addFeedConfirm.addEventListener('click', handleAddFeed);
   dom.addFeedCancel.addEventListener('click', () => {
@@ -156,6 +169,7 @@ function navigateTo(view, params = {}) {
   dom.viewFeeds.classList.remove('active');
   dom.viewArticles.classList.remove('active');
   dom.viewContent.classList.remove('active');
+  dom.viewBookmarks.classList.remove('active');
 
   // Reset toolbar buttons
   dom.btnBack.classList.add('hidden');
@@ -165,6 +179,7 @@ function navigateTo(view, params = {}) {
   dom.btnMarkAllRead.classList.add('hidden');
   dom.btnOpenTab.classList.add('hidden');
   dom.btnMarkUnread.classList.add('hidden');
+  dom.btnBookmark.classList.add('hidden');
   dom.addFeedBar.classList.add('hidden');
 
   switch (view) {
@@ -194,10 +209,106 @@ function navigateTo(view, params = {}) {
       dom.btnBack.classList.remove('hidden');
       dom.btnOpenTab.classList.remove('hidden');
       dom.btnMarkUnread.classList.remove('hidden');
+      dom.btnBookmark.classList.remove('hidden');
       currentArticle = params.article;
       dom.toolbarTitle.textContent = '';
       renderArticleContent(currentArticle);
+      updateBookmarkButton(currentArticle.id);
       break;
+  }
+}
+
+// --- Tab Switching ---
+
+let currentTab = 'feeds'; // 'feeds' | 'bookmarks'
+
+function switchTab(tab) {
+  currentTab = tab;
+  dom.tabFeeds.classList.toggle('active', tab === 'feeds');
+  dom.tabBookmarks.classList.toggle('active', tab === 'bookmarks');
+
+  if (tab === 'feeds') {
+    // Restore feeds tab: go back to feed list
+    navigateTo('feeds');
+    renderFeedList();
+  } else if (tab === 'bookmarks') {
+    // Show bookmarks view, hide toolbar extras
+    dom.viewFeeds.classList.remove('active');
+    dom.viewArticles.classList.remove('active');
+    dom.viewContent.classList.remove('active');
+    dom.viewBookmarks.classList.add('active');
+
+    dom.btnBack.classList.add('hidden');
+    dom.btnAdd.classList.add('hidden');
+    dom.btnImport.classList.add('hidden');
+    dom.btnRefresh.classList.add('hidden');
+    dom.btnMarkAllRead.classList.add('hidden');
+    dom.btnOpenTab.classList.add('hidden');
+    dom.btnMarkUnread.classList.add('hidden');
+    dom.btnBookmark.classList.add('hidden');
+    dom.addFeedBar.classList.add('hidden');
+
+    dom.toolbarTitle.textContent = t('bookmarks');
+    currentView = 'bookmarks';
+    currentFeedId = null;
+    currentArticle = null;
+
+    renderBookmarkList();
+  }
+}
+
+// --- Rendering: Bookmark List ---
+
+function renderBookmarkList() {
+  const list = dom.bookmarkList;
+  list.innerHTML = '';
+
+  const entries = Object.entries(bookmarks).sort((a, b) => (b[1].savedAt || 0) - (a[1].savedAt || 0));
+
+  if (entries.length === 0) {
+    list.innerHTML = `
+      <div class="empty-state">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <path d="M12 6h24a2 2 0 012 2v32l-14-7-14 7V8a2 2 0 012-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <p><strong>${t('noBookmarks')}</strong></p>
+        <p>${t('noBookmarksHint')}</p>
+      </div>
+    `;
+    return;
+  }
+
+  for (const [articleId, bk] of entries) {
+    const item = document.createElement('div');
+    item.className = 'bookmark-item';
+
+    const date = formatDate(bk.savedAt);
+
+    item.innerHTML = `
+      <span class="bookmark-title">${escapeHtml(bk.title)}</span>
+      <span class="bookmark-date">${date}</span>
+      <button class="bookmark-remove" title="${t('unbookmark')}">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    `;
+
+    // Click title area → open link
+    item.addEventListener('click', (e) => {
+      if (e.target.closest('.bookmark-remove')) return;
+      if (bk.link) chrome.tabs.create({ url: bk.link });
+    });
+
+    // Remove button
+    item.querySelector('.bookmark-remove').addEventListener('click', async (e) => {
+      e.stopPropagation();
+      await sendMessage({ type: 'removeBookmark', articleId });
+      delete bookmarks[articleId];
+      renderBookmarkList();
+    });
+
+    list.appendChild(item);
   }
 }
 
@@ -950,6 +1061,31 @@ async function handleMarkUnread() {
   } catch (err) {
     console.error('Mark unread failed:', err);
   }
+}
+
+async function handleBookmark() {
+  if (!currentArticle) return;
+  try {
+    if (bookmarks[currentArticle.id]) {
+      await sendMessage({ type: 'removeBookmark', articleId: currentArticle.id });
+      delete bookmarks[currentArticle.id];
+    } else {
+      await sendMessage({ type: 'addBookmark', article: currentArticle });
+      bookmarks[currentArticle.id] = { title: currentArticle.title, link: currentArticle.link, savedAt: Date.now() };
+    }
+    updateBookmarkButton(currentArticle.id);
+  } catch (err) {
+    console.error('Bookmark toggle failed:', err);
+  }
+}
+
+function updateBookmarkButton(articleId) {
+  const isBookmarked = !!bookmarks[articleId];
+  const svg = dom.btnBookmark.querySelector('svg path');
+  if (svg) {
+    svg.setAttribute('fill', isBookmarked ? 'currentColor' : 'none');
+  }
+  dom.btnBookmark.title = t(isBookmarked ? 'unbookmark' : 'bookmark');
 }
 
 // --- Feed Context Menu ---

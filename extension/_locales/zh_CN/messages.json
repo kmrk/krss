@@ -121,5 +121,20 @@
   },
   "categoryPlaceholder": {
     "message": "选择分类..."
+  },
+  "bookmark": {
+    "message": "收藏"
+  },
+  "unbookmark": {
+    "message": "取消收藏"
+  },
+  "bookmarks": {
+    "message": "收藏夹"
+  },
+  "noBookmarks": {
+    "message": "暂无收藏"
+  },
+  "noBookmarksHint": {
+    "message": "阅读文章时点击书签图标即可收藏。"
   }
 }
